@@ -1,0 +1,18 @@
+resource "aws_instance" "meu_servidor" {
+  ami                    = "ami-0cccdcdfd24fc6efb"
+  instance_type          = var.instance_type
+  vpc_security_group_ids = [aws_security_group.allow_web.id]
+
+  user_data = <<-EOF
+              #!/bin/bash
+              yum update -y
+              yum install -y httpd
+              systemctl start httpd
+              systemctl enable httpd
+              echo "<h1>Servidor Terraform - Gustavo</h1>" > /var/www/html/index.html
+              EOF
+
+  tags = {
+    Name = "Servidor Terraform Gustavo"
+  }
+}
